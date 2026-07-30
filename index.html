@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BudgetFire</title>
+
+<!-- iOS home-screen behavior -->
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="BudgetFire">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#12151B">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap');
+
+  :root{
+    --bg:#12151B;
+    --panel:#1B2027;
+    --panel-2:#232A33;
+    --line:#2C333D;
+    --ember:#FF6B35;
+    --amber:#FFB627;
+    --hydrant:#4FC3F7;
+    --mint:#49D08B;
+    --paper:#E8ECF1;
+    --muted:#7A8492;
+    --danger:#FF6B35;
+    --radius:18px;
+  }
+
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{height:100%;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(circle at 15% 0%, #1a1f27 0%, transparent 45%),
+      radial-gradient(circle at 100% 20%, #1a1a22 0%, transparent 40%),
+      var(--bg);
+    color:var(--paper);
+    font-family:'Inter', sans-serif;
+    min-height:100dvh;
+    padding-bottom:calc(78px + env(safe-area-inset-bottom));
+    overscroll-behavior-y: contain;
+  }
+  ::selection{ background:var(--ember); color:#12151B; }
+
+  h1,h2,h3,.display{ font-family:'Space Grotesk', sans-serif; letter-spacing:-0.02em; margin:0; }
+  .mono{ font-family:'IBM Plex Mono', monospace; }
+  .muted{ color:var(--muted); }
+
+  /* ---------- top bar ---------- */
+  header.topbar{
+    position:sticky; top:0; z-index:20;
+    padding:calc(16px + env(safe-area-inset-top)) 20px 14px;
+    background:linear-gradient(180deg, var(--bg) 60%, transparent);
+    backdrop-filter: blur(6px);
+    display:flex; align-items:baseline; justify-content:space-between;
+  }
+  header.topbar .brand{ display:flex; align-items:center; gap:9px; }
+  header.topbar .flame-mark{ font-size:20px; filter:drop-shadow(0 0 6px rgba(255,107,53,.5)); }
+  header.topbar h1{ font-size:20px; font-weight:700; }
+  header.topbar .tag{ font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.12em; }
+
+  main{ padding:0 16px 24px; max-width:560px; margin:0 auto; }
+  .tab-panel{ display:none; animation:fadein .25s ease; }
+  .tab-panel.active{ display:block; }
+  @keyframes fadein{ from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;} }
+
+  .card{
+    background:linear-gradient(180deg, var(--panel-2), var(--panel));
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:18px;
+    margin-bottom:14px;
+  }
+  .card h2{ font-size:15px; margin-bottom:12px; }
+  .card h2 .eyebrow{ display:block; font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:.14em; font-family:'Inter'; font-weight:600; margin-bottom:4px; }
+
+  .row{ display:flex; align-items:center; gap:10px; }
+  .between{ justify-content:space-between; }
+
+  input, select{
+    background:#161A20;
+    border:1px solid var(--line);
+    color:var(--paper);
+    border-radius:10px;
+    padding:11px 12px;
+    font-size:15px;
+    font-family:inherit;
+    width:100%;
+    outline:none;
+  }
+  input:focus, select:focus{ border-color:var(--hydrant); }
+  input[type=number]{ font-family:'IBM Plex Mono'; }
+  label{ font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.08em; display:block; margin-bottom:5px; }
+  .field{ flex:1; min-width:0; }
+
+  button{ font-family:inherit; cursor:pointer; border:none; }
+  .btn{
+    background:var(--hydrant); color:#0B1620; font-weight:600;
+    padding:12px 16px; border-radius:12px; font-size:14px;
+    display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    transition:transform .12s ease, opacity .12s ease; width:100%;
+  }
+  .btn:active{ transform:scale(.97); }
+  .btn.ember{ background:linear-gradient(135deg, var(--ember), var(--amber)); color:#221000; }
+  .btn.ghost{ background:transparent; border:1px solid var(--line); color:var(--paper); }
+  .btn.small{ width:auto; padding:9px 13px; font-size:13px; }
+  .btn:disabled{ opacity:.4; }
+  .icon-btn{
+    background:var(--panel-2); border:1px solid var(--line); color:var(--muted);
+    width:34px; height:34px; border-radius:9px; display:flex; align-items:center; justify-content:center; flex:none;
+  }
+  .icon-btn:active{ color:var(--ember); border-color:var(--ember); }
+
+  /* ---------- bottom nav ---------- */
+  nav.tabbar{
+    position:fixed; left:0; right:0; bottom:0; z-index:30;
+    display:flex; justify-content:space-around;
+    background:rgba(19,22,28,.92); backdrop-filter:blur(14px);
+    border-top:1px solid var(--line);
+    padding:9px 6px calc(9px + env(safe-area-inset-bottom));
+  }
+  nav.tabbar button{
+    background:none; display:flex; flex-direction:column; align-items:center; gap:3px;
+    color:var(--muted); font-size:10.5px; font-weight:600; padding:4px 10px; letter-spacing:.02em;
+  }
+  nav.tabbar button .glyph{ font-size:19px; line-height:1; filter:grayscale(1) opacity(.6); transition:filter .15s ease; }
+  nav.tabbar button.active{ color:var(--paper); }
+  nav.tabbar button.active .glyph{ filter:none; }
+
+  /* ---------- dashboard ---------- */
+  .stat-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .stat{
+    background:var(--panel-2); border:1px solid var(--line); border-radius:14px; padding:14px;
+  }
+  .stat .num{ font-family:'IBM Plex Mono'; font-size:21px; font-weight:600; }
+  .stat .lbl{ font-size:10.5px; color:var(--muted); text-transform:uppercase; letter-spacing:.08em; margin-top:3px; }
+  .stat.ember-num .num{ color:var(--ember); }
+  .stat.mint-num .num{ color:var(--mint); }
+
+  .empty{ text-align:center; padding:26px 10px; color:var(--muted); font-size:13.5px; }
+  .empty .big{ font-size:30px; display:block; margin-bottom:8px; }
+
+  /* ---------- budget rows ---------- */
+  .budget-row{ display:flex; align-items:center; gap:8px; padding:9px 0; border-bottom:1px solid var(--line); }
+  .budget-row:last-child{ border-bottom:none; }
+  .budget-row .name{ flex:1; background:none; border:none; color:var(--paper); font-size:14.5px; padding:6px 0; }
+  .budget-row .pct{ width:64px; text-align:right; }
+  .pct-total{
+    margin-top:10px; padding-top:12px; border-top:1px dashed var(--line);
+    display:flex; justify-content:space-between; align-items:center; font-size:13px;
+  }
+  .pct-total .val{ font-family:'IBM Plex Mono'; font-weight:600; font-size:16px; }
+  .pct-total.ok .val{ color:var(--mint); }
+  .pct-total.bad .val{ color:var(--ember); }
+
+  .profile-card{ margin-bottom:14px; }
+  .profile-card .phead{ display:flex; align-items:center; gap:8px; margin-bottom:10px; }
+  .profile-card .phead input{ font-family:'Space Grotesk'; font-weight:700; font-size:16px; background:none; border:none; padding:6px 0; flex:1; }
+  .profile-card .ptotal{ display:flex; justify-content:space-between; margin-top:10px; padding-top:11px; border-top:1px dashed var(--line); font-size:12.5px; }
+  .profile-card .ptotal .val{ font-family:'IBM Plex Mono'; font-weight:600; color:var(--paper); font-size:14px; }
+  .cat-row{ display:flex; align-items:center; gap:8px; padding:8px 0; border-bottom:1px solid var(--line); }
+  .cat-row:last-of-type{ border-bottom:none; }
+  .cat-row .name{ flex:1; background:none; border:none; color:var(--paper); font-size:14px; padding:5px 0; min-width:0; }
+  .cat-row .amt{ width:78px; text-align:right; }
+  .breakdown-row.leftover-pos{ color:var(--mint); }
+  .breakdown-row.leftover-neg{ color:var(--ember); }
+
+  /* ---------- paystub ---------- */
+  .upload-zone{
+    border:1.5px dashed var(--line); border-radius:14px; padding:22px 14px;
+    text-align:center; position:relative; overflow:hidden;
+  }
+  .upload-zone input[type=file]{ position:absolute; inset:0; opacity:0; cursor:pointer; }
+  .upload-zone .glyph{ font-size:26px; display:block; margin-bottom:6px; }
+  .preview-thumb{ width:100%; max-height:220px; object-fit:contain; border-radius:12px; margin-top:12px; background:#0d1014; }
+  .scan-status{ font-size:12.5px; color:var(--hydrant); margin-top:10px; display:none; align-items:center; gap:6px; }
+  .scan-status.show{ display:flex; }
+  .scan-status.err{ color:var(--ember); }
+  .dot-pulse{ width:6px; height:6px; border-radius:50%; background:var(--hydrant); animation:pulse 1s infinite ease-in-out; }
+  @keyframes pulse{ 0%,100%{opacity:.3;} 50%{opacity:1;} }
+
+  .breakdown-row{ display:flex; justify-content:space-between; padding:9px 0; border-bottom:1px solid var(--line); font-size:14px; }
+  .breakdown-row:last-child{ border-bottom:none; }
+  .breakdown-row .amt{ font-family:'IBM Plex Mono'; font-weight:600; }
+  .breakdown-row.debt-hl{ background:rgba(255,107,53,.08); margin:0 -18px; padding:9px 18px; }
+
+  .history-item{ font-size:12.5px; color:var(--muted); display:flex; justify-content:space-between; padding:7px 0; border-bottom:1px solid var(--line); }
+  .history-item:last-child{ border-bottom:none; }
+  .history-item .amt{ color:var(--paper); font-family:'IBM Plex Mono'; }
+
+  /* ---------- debt tracker / house scene ---------- */
+  .scene-wrap{
+    position:relative; border-radius:20px; overflow:hidden;
+    background:linear-gradient(180deg,#171b22 0%, #0f1216 70%, #0a0c0f 100%);
+    border:1px solid var(--line);
+  }
+  .scene-wrap svg{ display:block; width:100%; height:auto; }
+  .scene-caption{
+    position:absolute; left:0; right:0; bottom:10px; text-align:center; pointer-events:none;
+  }
+  .scene-caption .pct{ font-family:'IBM Plex Mono'; font-weight:600; font-size:13px; }
+  .scene-caption .txt{ font-size:10.5px; color:var(--muted); text-transform:uppercase; letter-spacing:.1em; margin-top:1px; }
+
+  #flames{ transform-origin:150px 150px; transition:opacity 1.6s ease, transform 1.6s ease; }
+  #smoke{ transition:opacity 1.6s ease; }
+  #soot{ transition:opacity 1.6s ease; }
+  #glow{ transition:opacity 1.6s ease; }
+  .flame-shape{ animation:flicker 2.1s infinite ease-in-out; transform-origin:bottom center; }
+  .flame-shape.f2{ animation-delay:.3s; animation-duration:1.7s; }
+  .flame-shape.f3{ animation-delay:.6s; animation-duration:2.4s; }
+  @keyframes flicker{
+    0%,100%{ transform:scaleY(1) scaleX(1) rotate(0deg); }
+    30%{ transform:scaleY(1.08) scaleX(.95) rotate(-2deg); }
+    60%{ transform:scaleY(.92) scaleX(1.05) rotate(2deg); }
+  }
+  .smoke-puff{ animation:rise 3.4s infinite ease-out; }
+  .smoke-puff:nth-child(2){ animation-delay:1.1s; }
+  .smoke-puff:nth-child(3){ animation-delay:2.2s; }
+  @keyframes rise{
+    0%{ transform:translateY(0) scale(.6); opacity:0; }
+    15%{ opacity:.45; }
+    100%{ transform:translateY(-46px) scale(1.3); opacity:0; }
+  }
+
+  #firefighter{ transform:translateX(-135px); transition:transform .45s cubic-bezier(.3,1.4,.5,1); }
+  #firefighter.spraying{ transform:translateX(0); }
+  #hose-arc{ opacity:0; stroke-dasharray:140; stroke-dashoffset:140; }
+  #firefighter.spraying #hose-arc{ opacity:1; animation:draw 1.7s ease-in-out; }
+  @keyframes draw{
+    0%{ stroke-dashoffset:140; opacity:0; }
+    12%{ opacity:1; }
+    35%{ stroke-dashoffset:0; }
+    82%{ stroke-dashoffset:0; opacity:1; }
+    100%{ opacity:0; }
+  }
+  .droplet{ opacity:0; }
+  #firefighter.spraying .droplet{ animation:drop 1.1s ease-in infinite; }
+  .droplet:nth-child(1){ animation-delay:.35s !important; }
+  .droplet:nth-child(2){ animation-delay:.55s !important; }
+  .droplet:nth-child(3){ animation-delay:.75s !important; }
+  @keyframes drop{
+    0%{ transform:translate(0,0); opacity:0; }
+    10%{ opacity:1; }
+    90%{ opacity:.7; }
+    100%{ transform:translate(78px,-14px); opacity:0; }
+  }
+
+  .sparkle{ opacity:0; }
+  .scene-wrap.debtfree .sparkle{ animation:twinkle 2.4s infinite ease-in-out; }
+  .scene-wrap.debtfree .sparkle:nth-child(2){ animation-delay:.5s; }
+  .scene-wrap.debtfree .sparkle:nth-child(3){ animation-delay:1s; }
+  .scene-wrap.debtfree .sparkle:nth-child(4){ animation-delay:1.5s; }
+  @keyframes twinkle{
+    0%,100%{ opacity:0; transform:scale(.4) rotate(0deg); }
+    50%{ opacity:1; transform:scale(1) rotate(90deg); }
+  }
+  .freebanner{ display:none; text-align:center; font-family:'Space Grotesk'; font-weight:700; font-size:13px; color:var(--mint); margin-top:10px; letter-spacing:.03em; }
+  .scene-wrap.debtfree ~ .freebanner{ display:block; }
+
+  /* ---------- debt cards ---------- */
+  .debt-card{ background:var(--panel-2); border:1px solid var(--line); border-radius:14px; padding:14px; margin-bottom:10px; }
+  .debt-card .top{ display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:9px; }
+  .debt-card .dname{ font-weight:600; font-size:14.5px; }
+  .debt-card .dsub{ font-size:11.5px; color:var(--muted); margin-top:2px; }
+  .progress{ height:6px; border-radius:4px; background:#12151a; overflow:hidden; margin:8px 0 10px; }
+  .progress > div{ height:100%; background:linear-gradient(90deg, var(--hydrant), var(--mint)); transition:width .8s ease; }
+  .pay-row{ display:flex; gap:8px; }
+  .pay-row input{ flex:1; }
+
+  .modal-backdrop{
+    position:fixed; inset:0; background:rgba(6,8,10,.72); backdrop-filter:blur(3px);
+    display:flex; align-items:flex-end; justify-content:center; z-index:50;
+    opacity:0; pointer-events:none; transition:opacity .2s ease;
+  }
+  .modal-backdrop.show{ opacity:1; pointer-events:auto; }
+  .modal{
+    background:var(--panel); border:1px solid var(--line); border-radius:20px 20px 0 0;
+    width:100%; max-width:560px; padding:20px 20px calc(20px + env(safe-area-inset-bottom));
+    transform:translateY(20px); transition:transform .25s ease;
+  }
+  .modal-backdrop.show .modal{ transform:none; }
+  .modal h3{ font-size:16px; margin-bottom:14px; }
+  .modal .field{ margin-bottom:12px; }
+
+  .install-hint{
+    font-size:12px; color:var(--muted); text-align:center; padding:14px 6px 4px; line-height:1.55;
+  }
+  .install-hint b{ color:var(--paper); }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="flame-mark">🔥</span>
+    <div>
+      <h1>BudgetFire</h1>
+    </div>
+  </div>
+  <span class="tag">put out the debt</span>
+</header>
+
+<main>
+
+  <!-- ================= DASHBOARD ================= -->
+  <section class="tab-panel active" id="tab-dashboard">
+    <div class="stat-grid" style="margin-bottom:14px;">
+      <div class="stat ember-num">
+        <div class="num mono" id="dash-debt">$0</div>
+        <div class="lbl">Debt remaining</div>
+      </div>
+      <div class="stat mint-num">
+        <div class="num mono" id="dash-paid">0%</div>
+        <div class="lbl">Paid off</div>
+      </div>
+      <div class="stat">
+        <div class="num mono" id="dash-sources">0</div>
+        <div class="lbl">Income sources</div>
+      </div>
+      <div class="stat">
+        <div class="num mono" id="dash-lastpay">—</div>
+        <div class="lbl">Last paycheck</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="eyebrow">Live status</span>The house, right now</h2>
+      <div id="dash-scene-slot"></div>
+      <div class="row" style="margin-top:12px;">
+        <button class="btn ghost small" onclick="goTab('debt')" style="width:100%;">Open debt tracker →</button>
+      </div>
+    </div>
+
+    <div class="card" id="dash-history-card">
+      <h2><span class="eyebrow">Recent</span>Paycheck history</h2>
+      <div id="dash-history-list"><div class="empty"><span class="big">🧾</span>No paystubs logged yet</div></div>
+    </div>
+  </section>
+
+  <!-- ================= BUDGET ================= -->
+  <section class="tab-panel" id="tab-budget">
+    <p class="muted" style="font-size:12.5px; margin:2px 4px 14px; line-height:1.5;">Each paycheck source gets its own budget in fixed dollar amounts. Name a category with "debt" in it on any profile to enable one-tap debt payments from the Paystub tab.</p>
+    <div id="profiles-list"></div>
+    <button class="btn ghost" onclick="addProfile()">+ Add income source</button>
+  </section>
+
+  <!-- ================= PAYSTUB ================= -->
+  <section class="tab-panel" id="tab-paystub">
+    <div class="card">
+      <h2><span class="eyebrow">Step 1</span>Scan a paystub</h2>
+      <div class="upload-zone" id="upload-zone">
+        <span class="glyph">📸</span>
+        <div style="font-size:13.5px;">Tap to add a paystub screenshot</div>
+        <div class="muted" style="font-size:11.5px; margin-top:3px;">Claude will read your net pay off the image</div>
+        <input type="file" accept="image/*" id="file-input">
+      </div>
+      <img id="preview-thumb" class="preview-thumb" style="display:none;">
+      <div class="scan-status" id="scan-status"><span class="dot-pulse"></span><span id="scan-status-text">Reading paystub…</span></div>
+      <button class="btn ember" id="analyze-btn" style="margin-top:12px; display:none;" onclick="runAnalyze()">✨ Analyze with AI</button>
+    </div>
+
+    <div class="card">
+      <h2><span class="eyebrow">Step 2</span>Confirm the numbers</h2>
+      <div class="field" style="margin-bottom:10px;">
+        <label>Which income source is this?</label>
+        <select id="in-profile"></select>
+      </div>
+      <div class="row" style="gap:10px; margin-bottom:10px;">
+        <div class="field">
+          <label>Net pay (take-home)</label>
+          <input type="number" inputmode="decimal" id="in-netpay" placeholder="0.00">
+        </div>
+        <div class="field">
+          <label>Employer</label>
+          <input type="text" id="in-employer" placeholder="optional">
+        </div>
+      </div>
+      <button class="btn" onclick="computeBreakdown()">Break it down</button>
+    </div>
+
+    <div class="card" id="breakdown-card" style="display:none;">
+      <h2><span class="eyebrow">Step 3</span>Where it goes</h2>
+      <div id="breakdown-list"></div>
+      <button class="btn ghost" style="margin-top:12px;" onclick="saveCurrentPaystub()">Save this paycheck to history</button>
+    </div>
+  </section>
+
+  <!-- ================= DEBT ================= -->
+  <section class="tab-panel" id="tab-debt">
+    <div class="card" style="padding:0; overflow:hidden;">
+      <div class="scene-wrap" id="scene-wrap-main"></div>
+      <div class="freebanner">🎉 DEBT-FREE — the fire's out</div>
+    </div>
+
+    <div id="debt-list"></div>
+
+    <button class="btn ghost" onclick="openAddDebt()">+ Add a debt</button>
+  </section>
+
+</main>
+
+<nav class="tabbar">
+  <button class="tab-btn active" data-tab="dashboard" onclick="goTab('dashboard')"><span class="glyph">🏠</span>Home</button>
+  <button class="tab-btn" data-tab="budget" onclick="goTab('budget')"><span class="glyph">📊</span>Budget</button>
+  <button class="tab-btn" data-tab="paystub" onclick="goTab('paystub')"><span class="glyph">🧾</span>Paystub</button>
+  <button class="tab-btn" data-tab="debt" onclick="goTab('debt')"><span class="glyph">🧯</span>Debt</button>
+</nav>
+
+<!-- Add debt modal -->
+<div class="modal-backdrop" id="modal-add-debt">
+  <div class="modal">
+    <h3>Add a debt</h3>
+    <div class="field">
+      <label>Name</label>
+      <input type="text" id="nd-name" placeholder="e.g. Visa card">
+    </div>
+    <div class="field">
+      <label>Current balance</label>
+      <input type="number" inputmode="decimal" id="nd-balance" placeholder="0.00">
+    </div>
+    <div class="row" style="gap:10px; margin-top:6px;">
+      <button class="btn ghost" onclick="closeModal('modal-add-debt')">Cancel</button>
+      <button class="btn ember" onclick="confirmAddDebt()">Add debt</button>
+    </div>
+    <div class="install-hint">Tip: add this page to your <b>Home Screen</b> from Safari's share menu (□↑) so BudgetFire opens like an app.</div>
+  </div>
+</div>
+
+<!-- Apply payment modal -->
+<div class="modal-backdrop" id="modal-pay">
+  <div class="modal">
+    <h3 id="pay-title">Add a payment</h3>
+    <div class="field" id="pay-debt-field" style="display:none;">
+      <label>Which debt?</label>
+      <select id="pay-debt-select"></select>
+    </div>
+    <div class="field">
+      <label>Amount</label>
+      <input type="number" inputmode="decimal" id="pay-amount" placeholder="0.00">
+    </div>
+    <div class="row" style="gap:10px; margin-top:6px;">
+      <button class="btn ghost" onclick="leftoverConsumePending=false; closeModal('modal-pay')">Cancel</button>
+      <button class="btn" onclick="confirmPay()">Douse the flames 💦</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   STORAGE — works inside a Claude artifact (window.storage)
+   and falls back to localStorage when run standalone in Safari
+   ============================================================ */
+const KEY = 'budgetfire-state-v1';
+const storageBridge = {
+  async get(key){
+    if (window.storage) {
+      try { const r = await window.storage.get(key, false); return r ? r.value : null; }
+      catch(e){ return null; }
+    }
+    try { return localStorage.getItem(key); } catch(e){ return null; }
+  },
+  async set(key, value){
+    if (window.storage) {
+      try { await window.storage.set(key, value, false); return; }
+      catch(e){ return; }
+    }
+    try { localStorage.setItem(key, value); } catch(e){}
+  }
+};
+
+function uid(){ return Math.random().toString(36).slice(2,9); }
+
+function cats(list){ return list.map(([name,amount])=>({id:uid(), name, amount})); }
+
+let state = {
+  profiles: [
+    { id:uid(), name:'FFD — 1st check', categories: cats([
+      ['MC',300],['Truck',350],['Insurance',200],['Gas',100],['Food',200],
+      ['Cash savings',300],['Investments',216],['Roth',300]
+    ])},
+    { id:uid(), name:'FFD — 2nd check', categories: cats([
+      ['MC',300],['Truck',350],['Insurance',200],['Gas',100],['Food',150],
+      ['Cash savings',100],['Roth / Investments',126]
+    ])},
+    { id:uid(), name:'Framing', categories: cats([
+      ['Fun cash',100],['Investments',200]
+    ])},
+    { id:uid(), name:'GBCFD', categories: cats([
+      ['Investments',144]
+    ])},
+  ],
+  debts: [],
+  paystubs: [],
+  currentBreakdown: null
+};
+
+async function loadState(){
+  const raw = await storageBridge.get(KEY);
+  if (raw){
+    try { const parsed = JSON.parse(raw); state = Object.assign(state, parsed); }
+    catch(e){}
+  }
+}
+async function saveState(){
+  await storageBridge.set(KEY, JSON.stringify(state));
+}
+
+/* ============================================================
+   TABS
+   ============================================================ */
+function goTab(name){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active', b.dataset.tab===name));
+  window.scrollTo({top:0});
+  if (name==='debt') mountScene('scene-wrap-main');
+  if (name==='dashboard') mountScene('dash-scene-slot', true);
+}
+
+/* ============================================================
+   BUDGET TAB
+   ============================================================ */
+function renderProfiles(){
+  const list = document.getElementById('profiles-list');
+  if (!state.profiles.length){
+    list.innerHTML = '<div class="empty"><span class="big">💵</span>No income sources yet. Add one below.</div>';
+  } else {
+    list.innerHTML = '';
+    state.profiles.forEach(p=>{
+      const total = p.categories.reduce((s,c)=>s+(parseFloat(c.amount)||0),0);
+      const el = document.createElement('div');
+      el.className = 'card profile-card';
+      el.innerHTML = `
+        <div class="phead">
+          <input value="${escapeHtml(p.name)}" data-pid="${p.id}" data-field="name">
+          <button class="icon-btn" onclick="removeProfile('${p.id}')">✕</button>
+        </div>
+        <div class="cat-rows" data-pid="${p.id}"></div>
+        <div class="ptotal"><span class="muted">Total per check</span><span class="val">$${total.toLocaleString(undefined,{maximumFractionDigits:2})}</span></div>
+        <button class="btn ghost small" style="margin-top:11px; width:100%;" onclick="addCategory('${p.id}')">+ Add category</button>
+      `;
+      list.appendChild(el);
+      const rowsWrap = el.querySelector('.cat-rows');
+      p.categories.forEach(c=>{
+        const row = document.createElement('div');
+        row.className = 'cat-row';
+        row.innerHTML = `
+          <input class="name" value="${escapeHtml(c.name)}" data-pid="${p.id}" data-cid="${c.id}" data-field="name">
+          <span class="muted" style="font-size:13px;">$</span>
+          <input class="amt mono" type="number" inputmode="decimal" value="${c.amount}" data-pid="${p.id}" data-cid="${c.id}" data-field="amount">
+          <button class="icon-btn" onclick="removeCategory('${p.id}','${c.id}')">✕</button>
+        `;
+        rowsWrap.appendChild(row);
+      });
+      el.querySelector('.phead input').addEventListener('input', onProfileNameChange);
+      rowsWrap.querySelectorAll('input').forEach(inp=> inp.addEventListener('input', onCategoryFieldChange));
+    });
+  }
+  document.getElementById('dash-sources').textContent = state.profiles.length;
+  populateProfileSelect();
+}
+function onProfileNameChange(e){
+  const p = state.profiles.find(pr=>pr.id===e.target.dataset.pid);
+  if (!p) return;
+  p.name = e.target.value;
+  populateProfileSelect();
+  saveState();
+}
+function onCategoryFieldChange(e){
+  const p = state.profiles.find(pr=>pr.id===e.target.dataset.pid);
+  if (!p) return;
+  const c = p.categories.find(ct=>ct.id===e.target.dataset.cid);
+  if (!c) return;
+  const field = e.target.dataset.field;
+  c[field] = field==='amount' ? (parseFloat(e.target.value)||0) : e.target.value;
+  if (field==='amount'){
+    const card = e.target.closest('.profile-card');
+    const total = p.categories.reduce((s,ct)=>s+(parseFloat(ct.amount)||0),0);
+    card.querySelector('.ptotal .val').textContent = '$'+total.toLocaleString(undefined,{maximumFractionDigits:2});
+  }
+  saveState();
+}
+function addProfile(){
+  state.profiles.push({id:uid(), name:'New income source', categories:[{id:uid(), name:'Category', amount:0}]});
+  renderProfiles();
+  saveState();
+}
+function removeProfile(id){
+  if (!confirm('Remove this income source and its budget?')) return;
+  state.profiles = state.profiles.filter(p=>p.id!==id);
+  renderProfiles();
+  saveState();
+}
+function addCategory(pid){
+  const p = state.profiles.find(pr=>pr.id===pid);
+  if (!p) return;
+  p.categories.push({id:uid(), name:'Category', amount:0});
+  renderProfiles();
+  saveState();
+}
+function removeCategory(pid, cid){
+  const p = state.profiles.find(pr=>pr.id===pid);
+  if (!p) return;
+  p.categories = p.categories.filter(c=>c.id!==cid);
+  renderProfiles();
+  saveState();
+}
+function populateProfileSelect(){
+  const sel = document.getElementById('in-profile');
+  if (!sel) return;
+  const prev = sel.value;
+  sel.innerHTML = state.profiles.map(p=>`<option value="${p.id}">${escapeHtml(p.name)}</option>`).join('');
+  if (prev && state.profiles.some(p=>p.id===prev)) sel.value = prev;
+}
+
+/* ============================================================
+   PAYSTUB TAB
+   ============================================================ */
+let uploadedImage = null; // {base64, mediaType}
+
+document.getElementById('file-input').addEventListener('change', async (e)=>{
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ()=>{
+    const dataUrl = reader.result;
+    const base64 = dataUrl.split(',')[1];
+    uploadedImage = {base64, mediaType: file.type || 'image/jpeg'};
+    const thumb = document.getElementById('preview-thumb');
+    thumb.src = dataUrl;
+    thumb.style.display = 'block';
+    document.getElementById('analyze-btn').style.display = 'block';
+    document.getElementById('scan-status').classList.remove('show');
+  };
+  reader.readAsDataURL(file);
+});
+
+async function runAnalyze(){
+  if (!uploadedImage) return;
+  const statusEl = document.getElementById('scan-status');
+  const statusText = document.getElementById('scan-status-text');
+  statusEl.classList.remove('err');
+  statusEl.classList.add('show');
+  statusText.textContent = 'Reading paystub…';
+  document.getElementById('analyze-btn').disabled = true;
+
+  try{
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        model:'claude-sonnet-4-6',
+        max_tokens:1000,
+        messages:[{
+          role:'user',
+          content:[
+            {type:'image', source:{type:'base64', media_type: uploadedImage.mediaType, data: uploadedImage.base64}},
+            {type:'text', text:'This image is a paystub. Extract the net pay (take-home amount), gross pay if visible, and employer name if visible. Respond with ONLY a raw JSON object, no markdown fences, no commentary, in exactly this shape: {"net_pay": number|null, "gross_pay": number|null, "employer": string|null}. Numbers must have no currency symbols or commas. Use null for anything not clearly legible.'}
+          ]
+        }]
+      })
+    });
+    const data = await resp.json();
+    const textBlock = (data.content||[]).find(b=>b.type==='text');
+    if (!textBlock) throw new Error('no text in response');
+    const clean = textBlock.text.replace(/```json|```/g,'').trim();
+    const parsed = JSON.parse(clean);
+
+    if (parsed.net_pay!=null) document.getElementById('in-netpay').value = parsed.net_pay;
+    if (parsed.employer) document.getElementById('in-employer').value = parsed.employer;
+
+    statusText.textContent = 'Got it — numbers filled in below. Double-check them.';
+    setTimeout(()=>statusEl.classList.remove('show'), 3500);
+  } catch(err){
+    statusEl.classList.add('err');
+    statusText.textContent = "Couldn't read that image — enter your net pay manually below.";
+  } finally {
+    document.getElementById('analyze-btn').disabled = false;
+  }
+}
+
+function computeBreakdown(){
+  const net = parseFloat(document.getElementById('in-netpay').value) || 0;
+  if (net<=0){ alert('Enter a net pay amount first.'); return; }
+  const pid = document.getElementById('in-profile').value;
+  const profile = state.profiles.find(p=>p.id===pid);
+  if (!profile){ alert('Add an income source in the Budget tab first.'); return; }
+  const rows = profile.categories.map(c=>({ name:c.name, amount: parseFloat(c.amount)||0 }));
+  const allocated = rows.reduce((s,r)=>s+r.amount,0);
+  state.currentBreakdown = { net, employer: document.getElementById('in-employer').value, profileName: profile.name, rows, leftover: +(net-allocated).toFixed(2) };
+  renderBreakdown();
+}
+function renderBreakdown(){
+  const card = document.getElementById('breakdown-card');
+  const list = document.getElementById('breakdown-list');
+  const bd = state.currentBreakdown;
+  if (!bd){ card.style.display='none'; return; }
+  card.style.display='block';
+  list.innerHTML = '';
+  bd.rows.forEach(r=>{
+    const isDebt = /debt/i.test(r.name);
+    const el = document.createElement('div');
+    el.className = 'breakdown-row' + (isDebt ? ' debt-hl':'');
+    el.innerHTML = `<span>${escapeHtml(r.name)}</span><span class="amt">$${r.amount.toFixed(2)}</span>`;
+    if (isDebt && r.amount>0 && state.debts.length){
+      const btn = document.createElement('button');
+      btn.className = 'btn small ember';
+      btn.style.marginLeft='10px';
+      btn.textContent = 'Apply →';
+      btn.onclick = ()=> quickApplyDebtAmount(r.amount);
+      el.appendChild(btn);
+    }
+    list.appendChild(el);
+  });
+  const lo = document.createElement('div');
+  lo.className = 'breakdown-row ' + (bd.leftover < -0.004 ? 'leftover-neg' : 'leftover-pos');
+  lo.innerHTML = bd.leftover < -0.004
+    ? `<span>Over budget by</span><span class="amt">$${Math.abs(bd.leftover).toFixed(2)}</span>`
+    : `<span>Left unallocated</span><span class="amt">$${bd.leftover.toFixed(2)}</span>`;
+  list.appendChild(lo);
+
+  if (bd.leftover > 0.004){
+    const routeWrap = document.createElement('div');
+    routeWrap.style.cssText = 'margin-top:12px; padding-top:12px; border-top:1px dashed var(--line);';
+    routeWrap.innerHTML = `
+      <label>Route the leftover $${bd.leftover.toFixed(2)}</label>
+      <div class="row" style="gap:8px; margin-top:6px;">
+        <select id="leftover-target" style="flex:1;">
+          ${bd.rows.map(r=>`<option value="${escapeHtml(r.name)}">${escapeHtml(r.name)}</option>`).join('')}
+        </select>
+        <button class="btn small" style="flex:none;" onclick="routeLeftoverToCategory()">Add here</button>
+      </div>
+      ${state.debts.length ? `<button class="btn ember small" style="margin-top:9px; width:100%;" onclick="routeLeftoverToDebt()">💦 Send straight to a debt</button>` : ''}
+    `;
+    list.appendChild(routeWrap);
+  }
+}
+function routeLeftoverToCategory(){
+  const bd = state.currentBreakdown;
+  if (!bd || bd.leftover<=0.004) return;
+  const targetName = document.getElementById('leftover-target').value;
+  const row = bd.rows.find(r=>r.name===targetName);
+  if (!row) return;
+  row.amount = +(row.amount + bd.leftover).toFixed(2);
+  bd.leftover = 0;
+  renderBreakdown();
+}
+function routeLeftoverToDebt(){
+  const bd = state.currentBreakdown;
+  if (!bd || bd.leftover<=0.004) return;
+  if (!state.debts.length){ alert('Add a debt first, in the Debt tab.'); return; }
+  leftoverConsumePending = true;
+  openPayModal(null, bd.leftover);
+}
+function quickApplyDebtAmount(amount){
+  if (!state.debts.length){ alert('Add a debt first, in the Debt tab.'); return; }
+  openPayModal(null, amount);
+}
+function saveCurrentPaystub(){
+  const bd = state.currentBreakdown;
+  if (!bd) return;
+  state.paystubs.unshift({ id:uid(), date:new Date().toISOString(), net:bd.net, employer:bd.employer||'' });
+  state.paystubs = state.paystubs.slice(0,20);
+  saveState();
+  renderDashboard();
+  document.getElementById('breakdown-card').style.display='none';
+  state.currentBreakdown = null;
+  goTab('dashboard');
+}
+
+/* ============================================================
+   DEBT TAB — house / fire scene
+   ============================================================ */
+function houseSVG(){
+  return `
+<svg viewBox="0 0 300 210" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="windowGlow" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#FFD98A"/>
+      <stop offset="100%" stop-color="#FF6B35" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="flameGrad" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#FF6B35"/>
+      <stop offset="100%" stop-color="#FFD35C"/>
+    </linearGradient>
+    <linearGradient id="skyFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#171b22"/>
+      <stop offset="100%" stop-color="#0a0c0f"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="300" height="210" fill="url(#skyFade)"/>
+  <!-- sparkles for debt-free state -->
+  <g id="sparkles">
+    <text class="sparkle" x="60" y="40" font-size="16">✨</text>
+    <text class="sparkle" x="220" y="55" font-size="14">✨</text>
+    <text class="sparkle" x="90" y="150" font-size="13">✨</text>
+    <text class="sparkle" x="235" y="140" font-size="15">✨</text>
+  </g>
+
+  <!-- ground -->
+  <rect x="0" y="178" width="300" height="32" fill="#0d0f13"/>
+  <rect x="0" y="176" width="300" height="3" fill="#252b34"/>
+
+  <!-- smoke -->
+  <g id="smoke">
+    <circle class="smoke-puff" cx="150" cy="55" r="7" fill="#8a8f97"/>
+    <circle class="smoke-puff" cx="158" cy="60" r="9" fill="#8a8f97"/>
+    <circle class="smoke-puff" cx="143" cy="58" r="6" fill="#8a8f97"/>
+  </g>
+
+  <!-- house body -->
+  <g id="house">
+    <polygon points="95,88 150,50 205,88" fill="#3A4250"/>
+    <rect x="103" y="88" width="94" height="88" fill="#2C333D"/>
+    <rect x="103" y="88" width="94" height="88" fill="#000" id="soot" opacity="0"/>
+    <!-- door -->
+    <rect x="139" y="140" width="22" height="36" rx="2" fill="#181C22"/>
+    <!-- windows -->
+    <circle cx="122" cy="112" r="17" fill="url(#windowGlow)" id="glow"/>
+    <circle cx="178" cy="112" r="17" fill="url(#windowGlow)"/>
+    <rect x="112" y="102" width="20" height="20" rx="2" fill="#12151A" stroke="#454E5B"/>
+    <rect x="168" y="102" width="20" height="20" rx="2" fill="#12151A" stroke="#454E5B"/>
+    <rect x="121" y="102" width="2" height="20" fill="#454E5B"/>
+    <rect x="112" y="111" width="20" height="2" fill="#454E5B"/>
+    <rect x="177" y="102" width="2" height="20" fill="#454E5B"/>
+    <rect x="168" y="111" width="20" height="2" fill="#454E5B"/>
+    <!-- chimney -->
+    <rect x="176" y="58" width="14" height="26" fill="#232933"/>
+  </g>
+
+  <!-- flames -->
+  <g id="flames">
+    <path class="flame-shape f1" d="M150 40 C132 62 128 84 150 96 C172 84 168 62 150 40 Z" fill="url(#flameGrad)"/>
+    <path class="flame-shape f2" d="M118 62 C104 80 102 98 120 108 C136 98 134 80 118 62 Z" fill="url(#flameGrad)"/>
+    <path class="flame-shape f3" d="M182 62 C168 80 166 98 184 108 C200 98 198 80 182 62 Z" fill="url(#flameGrad)"/>
+    <path class="flame-shape f2" d="M150 70 C140 84 139 98 150 106 C161 98 160 84 150 70 Z" fill="#FFE7A3"/>
+    <path class="flame-shape f3" d="M104 120 C90 140 90 160 108 170 C126 160 124 140 104 120 Z" fill="url(#flameGrad)"/>
+    <path class="flame-shape f1" d="M196 120 C182 140 182 160 200 170 C218 160 216 140 196 120 Z" fill="url(#flameGrad)"/>
+    <path class="flame-shape f2" d="M150 132 C136 150 136 168 150 178 C164 168 164 150 150 132 Z" fill="#FFE7A3"/>
+    <path class="flame-shape f3" d="M128 96 C114 116 114 134 128 144 C142 134 142 116 128 96 Z" fill="url(#flameGrad)"/>
+    <path class="flame-shape f1" d="M172 96 C158 116 158 134 172 144 C186 134 186 116 172 96 Z" fill="url(#flameGrad)"/>
+  </g>
+
+  <!-- firefighter with hose -->
+  <g id="firefighter">
+    <line id="hose-arc" x1="34" y1="150" x2="128" y2="112" stroke="#4FC3F7" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <circle class="droplet" cx="34" cy="150" r="2.6" fill="#4FC3F7"/>
+    <circle class="droplet" cx="34" cy="150" r="2.6" fill="#4FC3F7"/>
+    <circle class="droplet" cx="34" cy="150" r="2.6" fill="#4FC3F7"/>
+    <!-- body -->
+    <rect x="16" y="140" width="18" height="26" rx="5" fill="#FFB627"/>
+    <circle cx="25" cy="130" r="9" fill="#F2C29A"/>
+    <rect x="14" y="122" width="22" height="9" rx="3" fill="#4FC3F7"/>
+    <rect x="10" y="164" width="8" height="14" fill="#2C333D"/>
+    <rect x="24" y="164" width="8" height="14" fill="#2C333D"/>
+    <rect x="26" y="146" width="14" height="6" rx="3" fill="#FFB627"/>
+    <circle cx="34" cy="149" r="3" fill="#454E5B"/>
+  </g>
+</svg>`;
+}
+
+function mountScene(containerId){
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  el.innerHTML = houseSVG() + '<div class="scene-caption"><div class="pct mono" data-role="amt"></div><div class="txt" data-role="label"></div></div>';
+  el.classList.add('scene-wrap');
+  refreshFireVisual();
+}
+
+const FIRE_CAP = 100000; // total debt at which the house is fully engulfed
+
+function debtTotals(){
+  const original = state.debts.reduce((s,d)=>s+(d.original||d.balance||0),0);
+  const balance = state.debts.reduce((s,d)=>s+d.balance,0);
+  const payoffProgress = original>0 ? Math.max(0, Math.min(1, 1 - balance/original)) : 0;
+  const intensity = Math.max(0, Math.min(1, balance/FIRE_CAP));
+  return {original, balance, intensity, payoffProgress};
+}
+
+function fireLabel(balance, intensity){
+  if (balance<=0) return 'All clear';
+  if (intensity < 0.15) return 'Smoldering';
+  if (intensity < 0.4) return 'Catching';
+  if (intensity < 0.7) return 'Blazing';
+  if (intensity < 1) return 'Raging';
+  return 'Fully involved';
+}
+
+function refreshFireVisual(){
+  const {original, balance, intensity, payoffProgress} = debtTotals();
+  document.querySelectorAll('#flames').forEach(f=>{
+    f.style.opacity = intensity;
+    f.style.transform = `scale(${(0.5 + intensity*0.8).toFixed(3)})`;
+  });
+  document.querySelectorAll('#smoke').forEach(s=> s.style.opacity = intensity>0.05 ? Math.min(1,intensity+0.15) : 0);
+  document.querySelectorAll('#soot').forEach(s=> s.style.opacity = intensity*0.55);
+  document.querySelectorAll('#glow').forEach(g=> g.style.opacity = intensity>0 ? (0.35+intensity*0.5) : 1);
+  document.querySelectorAll('.scene-wrap').forEach(w=> w.classList.toggle('debtfree', balance<=0));
+  document.querySelectorAll('.scene-caption [data-role="amt"]').forEach(n=> n.textContent = '$'+balance.toLocaleString(undefined,{maximumFractionDigits:0})+' of debt');
+  document.querySelectorAll('.scene-caption [data-role="label"]').forEach(n=> n.textContent = fireLabel(balance, intensity));
+
+  document.getElementById('dash-debt').textContent = '$'+balance.toLocaleString(undefined,{maximumFractionDigits:0});
+  const paidPct = original>0 ? Math.round(payoffProgress*100) : 0;
+  document.getElementById('dash-paid').textContent = paidPct+'%';
+}
+
+function triggerSprayAnimation(){
+  document.querySelectorAll('#firefighter').forEach(ff=>{
+    ff.classList.add('spraying');
+    setTimeout(()=> ff.classList.remove('spraying'), 1750);
+  });
+}
+
+function renderDebts(){
+  const list = document.getElementById('debt-list');
+  if (!state.debts.length){
+    list.innerHTML = '<div class="empty"><span class="big">🧯</span>No debts added yet. Add one below to start tracking.</div>';
+    refreshFireVisual();
+    return;
+  }
+  list.innerHTML = '';
+  state.debts.forEach(d=>{
+    const orig = d.original || d.balance;
+    const paidPct = orig>0 ? Math.max(0, Math.min(100, Math.round((1 - d.balance/orig)*100))) : 100;
+    const el = document.createElement('div');
+    el.className = 'debt-card';
+    el.innerHTML = `
+      <div class="top">
+        <div>
+          <div class="dname">${escapeHtml(d.name)}</div>
+          <div class="dsub">$${d.balance.toLocaleString(undefined,{maximumFractionDigits:2})} left of $${orig.toLocaleString(undefined,{maximumFractionDigits:2})}</div>
+        </div>
+        <button class="icon-btn" onclick="removeDebt('${d.id}')">✕</button>
+      </div>
+      <div class="progress"><div style="width:${paidPct}%"></div></div>
+      <div class="row" style="justify-content:space-between; margin-bottom:9px;">
+        <span class="muted" style="font-size:11.5px;">${paidPct}% paid off</span>
+      </div>
+      <div class="pay-row">
+        <button class="btn ember small" style="flex:1;" onclick="openPayModal('${d.id}')">💦 Add payment</button>
+      </div>
+    `;
+    list.appendChild(el);
+  });
+  refreshFireVisual();
+}
+function removeDebt(id){
+  if (!confirm('Remove this debt from your tracker?')) return;
+  state.debts = state.debts.filter(d=>d.id!==id);
+  saveState();
+  renderDebts();
+}
+
+/* Add-debt modal */
+function openAddDebt(){ showModal('modal-add-debt'); }
+function confirmAddDebt(){
+  const name = document.getElementById('nd-name').value.trim() || 'Debt';
+  const bal = parseFloat(document.getElementById('nd-balance').value) || 0;
+  if (bal<=0){ alert('Enter a balance greater than 0.'); return; }
+  state.debts.push({id:uid(), name, original:bal, balance:bal});
+  document.getElementById('nd-name').value='';
+  document.getElementById('nd-balance').value='';
+  closeModal('modal-add-debt');
+  saveState();
+  renderDebts();
+}
+
+/* Pay modal */
+let payTargetId = null;
+let leftoverConsumePending = false;
+function openPayModal(debtId, prefillAmount){
+  const selectField = document.getElementById('pay-debt-field');
+  const select = document.getElementById('pay-debt-select');
+  if (debtId){
+    leftoverConsumePending = false;
+    payTargetId = debtId;
+    selectField.style.display = 'none';
+    const debt = state.debts.find(d=>d.id===debtId);
+    document.getElementById('pay-title').textContent = 'Pay toward ' + (debt ? debt.name : 'debt');
+  } else {
+    select.innerHTML = state.debts.map(d=>`<option value="${d.id}">${escapeHtml(d.name)}</option>`).join('');
+    payTargetId = state.debts[0] ? state.debts[0].id : null;
+    select.onchange = ()=>{ payTargetId = select.value; };
+    selectField.style.display = 'block';
+    document.getElementById('pay-title').textContent = 'Send payment to a debt';
+  }
+  document.getElementById('pay-amount').value = prefillAmount ? prefillAmount.toFixed(2) : '';
+  showModal('modal-pay');
+}
+function confirmPay(){
+  const amt = parseFloat(document.getElementById('pay-amount').value) || 0;
+  if (amt<=0){ alert('Enter an amount greater than 0.'); return; }
+  const debt = state.debts.find(d=>d.id===payTargetId);
+  if (!debt) return;
+  debt.balance = Math.max(0, debt.balance - amt);
+  closeModal('modal-pay');
+  saveState();
+  renderDebts();
+  triggerSprayAnimation();
+  setTimeout(refreshFireVisual, 30);
+  if (leftoverConsumePending){
+    const bd = state.currentBreakdown;
+    if (bd){ bd.leftover = 0; renderBreakdown(); }
+    leftoverConsumePending = false;
+  }
+}
+
+/* modal helpers */
+function showModal(id){ document.getElementById(id).classList.add('show'); }
+function closeModal(id){ document.getElementById(id).classList.remove('show'); }
+document.querySelectorAll('.modal-backdrop').forEach(bd=>{
+  bd.addEventListener('click', (e)=>{ if (e.target===bd) bd.classList.remove('show'); });
+});
+
+/* ============================================================
+   DASHBOARD
+   ============================================================ */
+function renderDashboard(){
+  const {balance} = debtTotals();
+  document.getElementById('dash-debt').textContent = '$'+balance.toLocaleString(undefined,{maximumFractionDigits:0});
+  const list = document.getElementById('dash-history-list');
+  if (!state.paystubs.length){
+    list.innerHTML = '<div class="empty"><span class="big">🧾</span>No paystubs logged yet</div>';
+  } else {
+    list.innerHTML = '';
+    state.paystubs.slice(0,6).forEach(p=>{
+      const d = new Date(p.date);
+      const el = document.createElement('div');
+      el.className = 'history-item';
+      el.innerHTML = `<span>${d.toLocaleDateString(undefined,{month:'short', day:'numeric'})}${p.employer? ' · '+escapeHtml(p.employer):''}</span><span class="amt">$${p.net.toLocaleString(undefined,{maximumFractionDigits:2})}</span>`;
+      list.appendChild(el);
+    });
+    document.getElementById('dash-lastpay').textContent = '$'+state.paystubs[0].net.toLocaleString(undefined,{maximumFractionDigits:0});
+  }
+  document.getElementById('dash-sources').textContent = state.profiles.length;
+  refreshFireVisual();
+}
+
+/* ============================================================
+   UTIL + INIT
+   ============================================================ */
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+async function init(){
+  await loadState();
+  renderProfiles();
+  renderDebts();
+  renderDashboard();
+  mountScene('dash-scene-slot');
+  mountScene('scene-wrap-main');
+}
+init();
+</script>
+</body>
+</html>
